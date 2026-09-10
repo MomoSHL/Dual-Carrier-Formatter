@@ -2,7 +2,7 @@
 // @name         Dual Carrier Formatter
 // @author       MomoSHL
 // @namespace    ihk-bw-formatter
-// @version      4.3.3
+// @version      4.3.4
 // @description  Zwei separate Carrier-Felder (bw_carrier_betrieb/schule), formatiert & verteilt
 // @match        https://apps.ihk-berlin.de/tibrosBB/azubiHeftEditForm*
 // @updateURL    https://github.com/MomoSHL/Dual-Carrier-Formatter/raw/refs/heads/main/main.user.js
@@ -14,9 +14,6 @@
 
 (function () {
     'use strict';
-
-    // --- KONFIGURATION ---
-    const EMAIL = 'user@example.com';
 
     // Ziel-Textareas
     const NAMES = {
@@ -188,25 +185,6 @@
                 forceFullPageRender();
             }
         }, 50);
-    }
-
-    // --- E-Mail Auto-Fill ---
-    function autoFillEmail() {
-        const emailField2 = document.querySelector('input[name="ausbMail2"]');
-        if (emailField2 && emailField2.value !== EMAIL) {
-            emailField2.value = EMAIL;
-            emailField2.dispatchEvent(new Event('input', { bubbles: true }));
-            emailField2.dispatchEvent(new Event('change', { bubbles: true }));
-            return true;
-        }
-        const emailField1 = document.querySelector('input[name="ausbMail"]');
-        if (emailField1 && emailField1.value !== EMAIL) {
-            emailField1.value = EMAIL;
-            emailField1.dispatchEvent(new Event('input', { bubbles: true }));
-            emailField1.dispatchEvent(new Event('change', { bubbles: true }));
-            return true;
-        }
-        return false;
     }
 
     // --- Utilities ---
@@ -406,8 +384,6 @@
 
         const tryOnce = () => {
             const did = distributeFromCarriers();
-            const emailFilled = autoFillEmail(); // E-Mail automatisch ausfüllen
-            if (did || emailFilled) return true;
             if (Date.now() - start > timeoutMs) return true; // Timeout
             return false;
         };
@@ -437,10 +413,6 @@
             // Ziel-Textareas beobachten und Listener anheften
             setTimeout(() => attachNormalizationToTargets(), 200);
 
-            // Zusätzliche E-Mail Auto-Fill Versuche
-            setTimeout(() => autoFillEmail(), 1500);
-            setTimeout(() => autoFillEmail(), 3000);
-            setTimeout(() => autoFillEmail(), 6000);
 
             if (tryOnce()) return; // sofort geschafft oder Timeout
 
@@ -486,11 +458,9 @@
                 forceFullPageRender();
                 setTimeout(() => {
                     distributeFromCarriers();
-                    autoFillEmail(); // E-Mail automatisch ausfüllen
                 }, 200);
                 setTimeout(() => {
                     distributeFromCarriers();
-                    autoFillEmail(); // E-Mail automatisch ausfüllen
                 }, 1000);
             }
         });

@@ -1,0 +1,24 @@
+# Secrets & lokale Dateien
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Dokumente & Screenshots (niemals im oeffentlichen Repo)
+*.pdf
+*.docx
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+
+# Dependencies & temp files
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak
+*.tmp
